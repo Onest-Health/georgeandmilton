@@ -32,8 +32,8 @@ export default function Testimonial() {
           <FadeUp delay={0.15}>
             <blockquote
               data-testid="testimonial-quote"
-              className="relative display-heading text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight tracking-tight text-balance"
-              style={{ letterSpacing: '-0.02em', fontWeight: 500 }}
+              className="relative display-heading text-white text-xl sm:text-2xl md:text-[26px] lg:text-[30px] leading-[1.35] tracking-tight text-balance max-w-4xl"
+              style={{ letterSpacing: '-0.015em', fontWeight: 500 }}
             >
               {TESTIMONIAL.quote}
             </blockquote>
