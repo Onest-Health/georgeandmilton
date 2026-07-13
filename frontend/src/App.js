@@ -1,55 +1,67 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { useEffect } from 'react';
+import axios from 'axios';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import '@/App.css';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import SmoothScroll from '@/components/site/SmoothScroll';
+import Nav from '@/components/site/Nav';
+import Hero from '@/components/site/Hero';
+import About from '@/components/site/About';
+import Team from '@/components/site/Team';
+import Services from '@/components/site/Services';
+import Industries from '@/components/site/Industries';
+import Testimonial from '@/components/site/Testimonial';
+import EditorialMarquee from '@/components/site/EditorialMarquee';
+import FinalCTA from '@/components/site/FinalCTA';
+import Footer from '@/components/site/Footer';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+function Site() {
   useEffect(() => {
-    helloWorldApi();
+    axios.get(`${API}/`).catch(() => {});
   }, []);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <SmoothScroll>
+      <div className="App min-h-screen relative">
+        <Nav />
+        <main>
+          <Hero />
+          <About />
+          <EditorialMarquee />
+          <Team />
+          <Services />
+          <Industries />
+          <Testimonial />
+          <FinalCTA />
+        </main>
+        <Footer />
+      </div>
+    </SmoothScroll>
   );
-};
+}
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <Toaster
+        theme="dark"
+        position="bottom-right"
+        toastOptions={{
+          style: {
+            background: '#0A0A0A',
+            border: '1px solid rgba(255,255,255,0.1)',
+            color: '#FFFFFF',
+            borderRadius: '0',
+          },
+        }}
+      />
+      <Routes>
+        <Route path="/" element={<Site />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
