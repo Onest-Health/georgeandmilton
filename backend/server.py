@@ -29,6 +29,13 @@ ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'hello@georgeandmilton.com')
 if RESEND_API_KEY:
     resend.api_key = RESEND_API_KEY
 
+# Configure logging early (before route handlers reference `logger`)
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+)
+logger = logging.getLogger(__name__)
+
 app = FastAPI(title="George & Milton API")
 api_router = APIRouter(prefix="/api")
 
@@ -150,12 +157,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-)
-logger = logging.getLogger(__name__)
 
 
 @app.on_event("shutdown")
