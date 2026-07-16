@@ -13,6 +13,7 @@ import Services from '@/components/site/Services';
 import Industries from '@/components/site/Industries';
 import Testimonial from '@/components/site/Testimonial';
 import EditorialMarquee from '@/components/site/EditorialMarquee';
+import ThoughtLeadership from '@/components/site/ThoughtLeadership';
 import FinalCTA from '@/components/site/FinalCTA';
 import Footer from '@/components/site/Footer';
 
@@ -35,6 +36,7 @@ function Site() {
           <Services />
           <Industries />
           <Testimonial />
+          <ThoughtLeadership />
           <FinalCTA />
         </main>
         <Footer />

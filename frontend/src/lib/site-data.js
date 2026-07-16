@@ -3,6 +3,7 @@ export const NAV_LINKS = [
   { id: 'team', label: 'Team', href: '#team' },
   { id: 'services', label: 'Services', href: '#services' },
   { id: 'industries', label: 'Industries', href: '#industries' },
+  { id: 'thought-leadership', label: 'Thought Leadership', href: '#thought-leadership' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 

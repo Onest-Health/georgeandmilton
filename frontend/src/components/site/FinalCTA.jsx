@@ -57,7 +57,7 @@ export default function FinalCTA() {
       <div className="container-editorial relative">
         <div className="max-w-6xl">
           <FadeUp>
-            <span className="eyebrow">06 — Let’s build</span>
+            <span className="eyebrow">07 — Let’s build</span>
           </FadeUp>
           <FadeUp delay={0.1}>
             <h2
