@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail, Phone, Linkedin } from 'lucide-react';
-import { NAV_LINKS, CONTACT } from '../../lib/site-data';
+import { NAV_LINKS, CONTACT, BRAND } from '../../lib/site-data';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -8,16 +8,20 @@ export default function Footer() {
       <div className="container-editorial py-14 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
-            <a href="#top" className="inline-flex items-center gap-3">
-              <span className="relative flex items-center justify-center h-9 w-9 border border-white/20 rounded-sm">
-                <span className="absolute inset-1 bg-signal-500 opacity-90" />
-                <span className="relative font-serif text-[14px] text-white leading-none">G</span>
+            <a href="#top" className="inline-flex items-center gap-4 group">
+              <span className="inline-flex items-center justify-center bg-white rounded-[6px] p-3 shadow-[0_0_0_1px_rgba(255,255,255,0.12)] transition-transform duration-500 group-hover:-translate-y-0.5">
+                <img
+                  src={BRAND.logoUrl}
+                  alt="George & Milton logo"
+                  className="h-16 w-auto"
+                  loading="lazy"
+                />
               </span>
-              <span className="display-heading text-xl tracking-tight text-white">
-                George<span className="text-white/40 mx-1.5">&amp;</span>Milton
+              <span className="display-heading text-xl tracking-tight text-white sr-only">
+                George &amp; Milton
               </span>
             </a>
-            <p className="mt-6 max-w-md text-white/60 text-base leading-relaxed">
+            <p className="mt-8 max-w-md text-white/60 text-base leading-relaxed">
               A global HR, People Practices, and Culture advisory building organizations designed
               for long-term success.
             </p>

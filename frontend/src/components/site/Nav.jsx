@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { NAV_LINKS } from '../../lib/site-data';
+import { NAV_LINKS, BRAND } from '../../lib/site-data';
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -26,11 +26,17 @@ export default function Nav() {
     >
       <div className="container-editorial flex items-center justify-between h-16 md:h-20">
         <a href="#top" data-testid="nav-logo" className="group flex items-center gap-3">
-          <span className="relative flex items-center justify-center h-8 w-8 border border-white/20 rounded-sm">
-            <span className="absolute inset-1 bg-signal-500 opacity-90 group-hover:opacity-100 transition-opacity duration-300" />
-            <span className="relative font-serif text-[13px] text-white leading-none">G</span>
-          </span>
-          <span className="display-heading text-[15px] tracking-tight text-white/95">
+          <span
+            aria-hidden
+            className="relative h-10 w-10 rounded-[4px] bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.15)] overflow-hidden shrink-0"
+            style={{
+              backgroundImage: `url(${BRAND.logoUrl})`,
+              backgroundSize: '150% auto',
+              backgroundPosition: '50% 28%',
+              backgroundRepeat: 'no-repeat',
+            }}
+          />
+          <span className="display-heading text-[15px] tracking-tight text-white/95 leading-tight">
             George<span className="text-white/40 mx-1.5">&amp;</span>Milton
           </span>
         </a>

@@ -1,3 +1,8 @@
+export const BRAND = {
+  logoUrl:
+    'https://customer-assets-4nw71qhi.emergentagent.net/job_hr-excellence-global/artifacts/74lrfvzn_ChatGPT%20Image%20Jun%2025%2C%202026%20at%2007_22_45%20PM.png',
+};
+
 export const NAV_LINKS = [
   { id: 'about', label: 'About', href: '#about' },
   { id: 'team', label: 'Team', href: '#team' },
