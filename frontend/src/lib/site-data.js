@@ -42,12 +42,60 @@ export const ABOUT_CHAPTERS = [
 ];
 
 export const TEAM = [
-  { name: 'Raj Kumar', role: 'Founder & Advisor', tag: 'Partner' },
-  { name: 'Shalini Shrivastava', role: 'People & Culture', tag: 'Partner' },
-  { name: 'Anjani Kumar', role: 'Leadership Advisory', tag: 'Principal' },
-  { name: 'Saikrishna Srikar B.', role: 'Executive Search', tag: 'Principal' },
-  { name: 'Aditya Mohan', role: 'Organization Design', tag: 'Associate' },
-  { name: 'Shoumik Rahate', role: 'Talent Strategy', tag: 'Associate' },
+  {
+    name: 'Raj K',
+    role: 'Founder & Managing Partner',
+    tag: 'Founder',
+    bio: 'With over 25 years of global HR leadership experience, Raj helps organizations build high-performing cultures, strengthen leadership, and transform people practices through strategic HR advisory and executive search.',
+    industries: ['Telecom', 'Technology', 'Internet', 'Retail', 'FMCG', 'Infrastructure', 'Consulting'],
+    expertise: ['Executive Search', 'HR Strategy', 'Culture Transformation', 'Leadership Advisory', 'Change Management'],
+    linkedin: 'https://www.linkedin.com/in/raj-k-b468231b1/',
+  },
+  {
+    name: 'Shalini Srivastava',
+    role: 'Partner — Leadership & Transformation',
+    tag: 'Partner',
+    bio: 'Bringing 30+ years of experience, Shalini partners with organizations to develop transformative leaders, drive organizational change, and build high-performance cultures through strategic people practices.',
+    industries: ['Retail', 'FMCG', 'Pharmaceuticals', 'Consulting'],
+    expertise: ['Leadership Development', 'Executive Coaching', 'HR Transformation', 'Organizational Development', 'Change Management'],
+    linkedin: 'https://www.linkedin.com/in/shalini-srivastava-1405b62/',
+  },
+  {
+    name: 'Anjani Kumar',
+    role: 'Partner — Global HR & Leadership Advisory',
+    tag: 'Partner',
+    bio: 'With over 30 years of global HR experience, Anjani enables organizations to align leadership, culture, and people strategy, helping businesses build future-ready and high-performing teams.',
+    industries: ['Manufacturing', 'Technology', 'Consulting', 'Global Enterprises'],
+    expertise: ['Global HR Strategy', 'Executive Coaching', 'Organization Design', 'Talent Strategy', 'Culture Transformation'],
+    linkedin: 'https://www.linkedin.com/in/anjanibkuumar/',
+  },
+  {
+    name: 'Saikrishna Srikar Buragadda',
+    role: 'Strategy & Business Transformation Consultant',
+    tag: 'Consultant',
+    bio: 'With 5+ years of consulting experience, Srikar helps organizations drive business transformation through strategy, AI-enabled solutions, digital innovation, and operational excellence.',
+    industries: ['FMCG', 'Retail', 'Life Sciences', 'Healthcare', 'Pharmaceuticals', 'Technology Consulting'],
+    expertise: ['Business Strategy', 'Digital Transformation', 'AI & Analytics', 'Product Strategy', 'Process Excellence'],
+    linkedin: 'https://www.linkedin.com/in/saikrishna-buragadda-xlri/',
+  },
+  {
+    name: 'Aditya Mohan',
+    role: 'Partner — Talent Strategy',
+    tag: 'Partner',
+    bio: 'With over 15 years of experience, Aditya helps organizations build future-ready workforces through strategic talent acquisition, workforce planning, leadership hiring, and HR business partnering.',
+    industries: ['Technology', 'IT Services', 'GCC', 'Consulting'],
+    expertise: ['Executive Search', 'Talent Acquisition', 'HRBP', 'Workforce Planning', 'Organization Development'],
+    linkedin: 'https://www.linkedin.com/in/adchak/',
+  },
+  {
+    name: 'Shoumik Rahate',
+    role: 'Brand & Communications Strategist',
+    tag: 'Strategist',
+    bio: 'An emerging communications professional passionate about crafting compelling brand narratives, thought leadership, and strategic content that strengthens employer branding and business visibility.',
+    industries: ['Marketing', 'Branding', 'Media', 'Communications'],
+    expertise: ['Content Strategy', 'Employer Branding', 'Corporate Communications', 'Creative Storytelling'],
+    linkedin: 'https://www.linkedin.com/in/shoumik-rahate-23b777256/',
+  },
 ];
 
 export const SERVICES = [

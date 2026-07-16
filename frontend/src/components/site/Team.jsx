@@ -1,20 +1,19 @@
-import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, Linkedin, X } from 'lucide-react';
 import { FadeUp } from './MaskReveal';
 import { TEAM } from '../../lib/site-data';
 
 function getInitials(name) {
-  return name
-    .replace(/\./g, '')
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((n) => n[0])
-    .join('')
-    .toUpperCase();
+  const parts = name.replace(/\./g, '').split(' ').filter(Boolean);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
 export default function Team() {
+  const [active, setActive] = useState(null);
+  const member = active !== null ? TEAM[active] : null;
+
   return (
     <section id="team" data-testid="team-section" className="relative bg-ink-800 py-16 md:py-24">
       <div className="container-editorial">
@@ -38,26 +37,26 @@ export default function Team() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/10">
-          {TEAM.map((member, i) => (
-            <motion.article
-              key={member.name}
+          {TEAM.map((m, i) => (
+            <motion.button
+              key={m.name}
+              type="button"
+              onClick={() => setActive(i)}
               data-testid={`team-card-${i}`}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
-              className="group relative bg-ink-900 p-8 md:p-10 aspect-[4/5] flex flex-col justify-between overflow-hidden transition-colors duration-500 hover:bg-ink-700"
+              className="group relative text-left bg-ink-900 p-8 md:p-10 aspect-[4/5] flex flex-col justify-between overflow-hidden transition-colors duration-500 hover:bg-ink-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-500"
             >
-              {/* Massive monogram */}
               <span
                 aria-hidden
                 className="pointer-events-none absolute inset-0 flex items-center justify-center display-heading text-white/5 group-hover:text-signal-500/30 transition-colors duration-700"
                 style={{ fontSize: 'clamp(180px, 26vw, 320px)', letterSpacing: '-0.06em', lineHeight: 0.85 }}
               >
-                {getInitials(member.name)}
+                {getInitials(m.name)}
               </span>
 
-              {/* Corner marks */}
               <span className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/25 group-hover:border-signal-500 transition-colors duration-500" />
               <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/25 group-hover:border-signal-500 transition-colors duration-500" />
               <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/25 group-hover:border-signal-500 transition-colors duration-500" />
@@ -68,23 +67,143 @@ export default function Team() {
                   0{i + 1} / 0{TEAM.length}
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-signal-500">
-                  {member.tag}
+                  {m.tag}
                 </span>
               </div>
 
               <div className="relative">
-                <h3 className="display-heading text-2xl md:text-3xl text-white leading-tight">
-                  {member.name}
+                <h3 className="display-heading text-2xl md:text-[26px] text-white leading-tight">
+                  {m.name}
                 </h3>
-                <div className="mt-3 flex items-center justify-between">
-                  <p className="text-white/55 text-sm">{member.role}</p>
-                  <ArrowUpRight className="h-4 w-4 text-white/30 transition-all duration-500 group-hover:text-signal-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <div className="mt-3 flex items-start justify-between gap-4">
+                  <p className="text-white/60 text-sm leading-snug">{m.role}</p>
+                  <span className="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.2em] text-white/50 group-hover:text-signal-500 transition-colors duration-500">
+                    View
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
                 </div>
               </div>
-            </motion.article>
+            </motion.button>
           ))}
         </div>
       </div>
+
+      <AnimatePresence>
+        {member && (
+          <motion.div
+            key="profile-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+            className="fixed inset-0 z-[60] flex items-center justify-center px-4 md:px-8"
+            onClick={() => setActive(null)}
+            data-testid="team-profile-overlay"
+          >
+            <div className="absolute inset-0 bg-black/80 backdrop-blur-md" />
+            <motion.div
+              initial={{ opacity: 0, y: 40, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.98 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full max-w-4xl max-h-[88vh] overflow-y-auto bg-ink-900 border border-white/10 shadow-[0_40px_120px_-20px_rgba(77,139,255,0.25)]"
+              onClick={(e) => e.stopPropagation()}
+              data-testid="team-profile-dialog"
+            >
+              <button
+                onClick={() => setActive(null)}
+                aria-label="Close profile"
+                data-testid="team-profile-close"
+                className="absolute top-5 right-5 z-10 inline-flex h-10 w-10 items-center justify-center border border-white/15 rounded-full text-white/75 hover:text-white hover:border-signal-500 hover:bg-white/5 transition-colors duration-300"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="grid grid-cols-1 md:grid-cols-12">
+                {/* Left: monogram plate */}
+                <div className="md:col-span-4 relative bg-ink-800 border-b md:border-b-0 md:border-r border-white/10 min-h-[220px] md:min-h-[420px] flex items-center justify-center overflow-hidden">
+                  <span
+                    aria-hidden
+                    className="display-heading text-signal-500/25"
+                    style={{ fontSize: 'clamp(140px, 22vw, 220px)', letterSpacing: '-0.06em', lineHeight: 0.85 }}
+                  >
+                    {getInitials(member.name)}
+                  </span>
+                  <span className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/30" />
+                  <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/30" />
+                  <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/30" />
+                  <span className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/30" />
+                  <span className="absolute top-4 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.28em] text-signal-500">
+                    {member.tag}
+                  </span>
+                </div>
+
+                {/* Right: details */}
+                <div className="md:col-span-8 p-6 md:p-10 lg:p-12">
+                  <span className="eyebrow">Core Team · Profile</span>
+                  <h3 className="display-heading mt-4 text-white text-3xl md:text-4xl leading-tight" data-testid="team-profile-name">
+                    {member.name}
+                  </h3>
+                  <p className="mt-2 text-white/65 text-sm md:text-base">{member.role}</p>
+
+                  <p className="mt-6 text-white/80 text-[15px] md:text-base leading-relaxed max-w-2xl" data-testid="team-profile-bio">
+                    {member.bio}
+                  </p>
+
+                  <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-signal-500">
+                        Industries
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {member.industries.map((it) => (
+                          <span
+                            key={it}
+                            className="inline-flex items-center px-2.5 py-1 text-[12px] text-white/85 border border-white/12 bg-white/[0.03]"
+                          >
+                            {it}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-signal-500">
+                        Core Expertise
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {member.expertise.map((it) => (
+                          <span
+                            key={it}
+                            className="inline-flex items-center px-2.5 py-1 text-[12px] text-white/85 border border-signal-500/25 bg-signal-500/[0.06]"
+                          >
+                            {it}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-9 pt-6 border-t border-white/10 flex flex-wrap items-center gap-3 justify-between">
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-testid="team-profile-linkedin"
+                      className="btn-pill btn-blue"
+                    >
+                      <Linkedin className="h-4 w-4" />
+                      Connect on LinkedIn
+                    </a>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/40">
+                      George &amp; Milton · Advisors
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
