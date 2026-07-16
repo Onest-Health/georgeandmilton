@@ -30,8 +30,8 @@ module.exports = {
           600: '#1A1A1A',
         },
         signal: {
-          500: '#0055FF',
-          400: '#2E73FF',
+          500: '#4D8BFF',
+          400: '#7CA8FF',
         },
       },
       borderRadius: {
