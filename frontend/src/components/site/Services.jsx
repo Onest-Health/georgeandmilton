@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
 import { FadeUp } from './MaskReveal';
 import { SERVICES, SERVICES_CLOSING } from '../../lib/site-data';
 
@@ -30,7 +29,7 @@ export default function Services() {
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }}
               className="group relative bg-ink-900 p-10 md:p-14 overflow-hidden"
             >
-              <span className="absolute -top-8 -right-8 font-serif italic text-[160px] leading-none text-white/5 group-hover:text-signal-500/25 transition-colors duration-700 select-none">
+              <span className="pointer-events-none absolute top-6 right-8 font-serif italic text-[120px] md:text-[140px] leading-none text-white/[0.06] group-hover:text-signal-500/25 transition-colors duration-700 select-none">
                 {svc.n}
               </span>
 
@@ -54,8 +53,9 @@ export default function Services() {
                       <span className="font-mono text-[10px] text-white/30 w-8">
                         {(j + 1).toString().padStart(2, '0')}
                       </span>
-                      <span className="text-white/85 text-[15px] tracking-tight flex-1">{item}</span>
-                      <ChevronRight className="h-3.5 w-3.5 text-white/20 transition-all duration-300 group-hover/item:text-signal-500 group-hover/item:translate-x-1" />
+                      <span className="text-white/85 text-[15px] tracking-tight flex-1 transition-colors duration-300 group-hover/item:text-signal-500">
+                        {item}
+                      </span>
                     </li>
                   ))}
                 </ul>
