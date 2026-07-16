@@ -10,7 +10,7 @@ export default function Hero() {
   // Subtle Ken-Burns + parallax on the background image
   const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
   const imgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.12]);
-  const overlay = useTransform(scrollYProgress, [0, 1], [0.55, 0.85]);
+  const overlay = useTransform(scrollYProgress, [0, 1], [0.15, 0.5]);
 
   return (
     <section
@@ -19,29 +19,29 @@ export default function Hero() {
       data-testid="hero-section"
       className="relative min-h-[100svh] w-full overflow-hidden bg-ink-900"
     >
-      {/* Background image (positioned so the lion sits on the right; text lives on the left) */}
+      {/* Background image (lion pushed to the right; text lives on the darker left) */}
       <motion.div style={{ y: imgY, scale: imgScale }} className="absolute inset-0 -top-8 -bottom-8 will-change-transform">
         <img
           src={HERO.heroImage}
           alt={HERO.heroImageAlt}
           className="h-full w-full object-cover"
-          style={{ objectPosition: '78% center' }}
+          style={{ objectPosition: 'right center' }}
           data-testid="hero-image"
           loading="eager"
         />
       </motion.div>
 
-      {/* Overlays — layered so the text side (left) stays deep-dark while the lion side (right) keeps its drama */}
+      {/* Overlays — the source image already has a dark left half; use very light scrims to preserve legibility without washing out the lion */}
       <motion.div className="absolute inset-0 bg-black" style={{ opacity: overlay }} />
-      {/* Dedicated left-side scrim to keep the headline crisp on the left half */}
-      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-black via-black/70 to-black/10" />
-      {/* Vertical vignette top+bottom */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black" />
-      {/* Mobile: even darker overall so text stays readable when image fills the frame */}
-      <div className="absolute inset-0 md:hidden bg-black/50" />
+      {/* Dedicated left-side scrim (softer) to keep the headline crisp on the left half */}
+      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-black/70 via-black/25 to-transparent" />
+      {/* Vertical vignette top+bottom (light) */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
+      {/* Mobile: darken overall so text stays readable when image fills the frame */}
+      <div className="absolute inset-0 md:hidden bg-black/45" />
 
-      <div className="absolute inset-0 grid-lines opacity-35" />
-      <div className="absolute inset-0 noise" />
+      <div className="absolute inset-0 grid-lines opacity-20" />
+      <div className="absolute inset-0 noise opacity-70" />
 
       {/* Signal blue accent light (left side, behind text) */}
       <div className="pointer-events-none absolute -left-28 top-1/2 h-[520px] w-[520px] rounded-full bg-signal-500/25 blur-[120px]" />

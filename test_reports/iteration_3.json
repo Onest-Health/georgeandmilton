@@ -1,0 +1,36 @@
+{
+  "summary": "Verified hero lion image visibility fix. The <img data-testid='hero-image'> now loads (HTTP 200, naturalWidth=1774, naturalHeight=887), has className 'h-full w-full object-cover' with NO opacity utility class, computed opacity=1. Screenshot confirms lion is clearly visible on the right half of the hero while the left-side headline 'World-Class Organizations Are Built by Exceptional People and Great Culture.' remains crisp white (rgb(255,255,255)) and legible. Regression sanity: 6 nav links render (About/Team/Services/Industries/Thought Leadership/Contact) and contact form POST /api/contact returned 200 with the created record echoed back.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "hero_image_verification": {
+    "src": "https://customer-assets-4nw71qhi.emergentagent.net/job_hr-excellence-global/artifacts/kko7ti2q_ChatGPT%20Image%20Jul%2016%2C%202026%20at%2008_12_41%20PM.png",
+    "http_status": 200,
+    "naturalWidth": 1774,
+    "naturalHeight": 887,
+    "className": "h-full w-full object-cover",
+    "has_opacity_utility": false,
+    "computed_opacity": "1",
+    "visual_confirmation": "screenshot shows roaring lion clearly on the right; headline white and legible on the left"
+  },
+  "regression_checks": {
+    "nav_links_count": 6,
+    "nav_links": ["About","Team","Services","Industries","Thought Leadership","Contact"],
+    "contact_form_post_status": 200,
+    "contact_form_response_body_present": true
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Right-half canvas luminance sampling was blocked by CORS taint (cross-origin image lacks crossOrigin='anonymous'); this is expected/harmless — visual sanity relied on screenshot + DOM/computed-style checks instead. If future automated pixel-level checks are needed, add crossOrigin='anonymous' to the <img> and ensure the CDN sends CORS headers."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "N/A (skipped per request)", "frontend": "100%" },
+  "seed_data_creation": "One TEST_ contact form entry created via POST /api/contact (name='TEST User', email='test_user@example.com', id=1d75243e-1ad9-43c9-aa28-63e5e9dde82a). Not cleaned up — safe to purge if desired.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Iteration 3 verified the hero image visibility fix. Lion image loads with 200, no opacity utility on <img>, computed opacity=1, and screenshot confirms the lion is visible on the right while headline stays legible on the left. Contact form still submits successfully. No new issues found."
+}

@@ -26,9 +26,9 @@ export const HERO = {
   videoUrl:
     'https://assets.mixkit.co/videos/preview/mixkit-modern-office-space-with-a-group-of-people-working-41598-large.mp4',
   fallbackImage:
-    'https://images.unsplash.com/photo-1700050182437-76454899e249?q=90&w=2400&auto=format&fit=crop',
+    'https://customer-assets-4nw71qhi.emergentagent.net/job_hr-excellence-global/artifacts/kko7ti2q_ChatGPT%20Image%20Jul%2016%2C%202026%20at%2008_12_41%20PM.png',
   heroImage:
-    'https://images.unsplash.com/photo-1700050182437-76454899e249?q=90&w=2400&auto=format&fit=crop',
+    'https://customer-assets-4nw71qhi.emergentagent.net/job_hr-excellence-global/artifacts/kko7ti2q_ChatGPT%20Image%20Jul%2016%2C%202026%20at%2008_12_41%20PM.png',
   heroImageAlt:
     'A roaring lion at the head of a pride — leadership, courage and collective ambition.',
 };
