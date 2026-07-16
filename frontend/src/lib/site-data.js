@@ -14,7 +14,7 @@ export const HERO = {
     'and Great Culture.',
   ],
   subheadline:
-    'We are a global People & Culture excellence advisory firm, helping organizations build high-performing teams, strengthen culture and unlock sustainable growth.',
+    'We are a global People and Culture excellence advisory firm helping organisations achieve world-class business success by building high-performing teams, strengthening culture and unlocking sustainable growth.',
   primaryCta: { label: 'Contact Us', href: '#contact' },
   secondaryCta: { label: 'Explore Services', href: '#services' },
   videoUrl:
