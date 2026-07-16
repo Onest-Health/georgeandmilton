@@ -26,7 +26,11 @@ export const HERO = {
   videoUrl:
     'https://assets.mixkit.co/videos/preview/mixkit-modern-office-space-with-a-group-of-people-working-41598-large.mp4',
   fallbackImage:
-    'https://images.unsplash.com/photo-1615803697515-3cb782c2a65a?q=85&w=2400&auto=format&fit=crop',
+    'https://images.pexels.com/photos/33045/lion-wild-africa-african.jpg?auto=compress&cs=tinysrgb&w=2400',
+  heroImage:
+    'https://images.pexels.com/photos/33045/lion-wild-africa-african.jpg?auto=compress&cs=tinysrgb&w=2400',
+  heroImageAlt:
+    'A roaring lion at the head of a pride — leadership, courage and collective ambition.',
 };
 
 export const ABOUT_CHAPTERS = [

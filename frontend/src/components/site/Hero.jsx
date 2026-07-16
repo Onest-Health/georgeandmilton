@@ -7,8 +7,9 @@ import { HERO } from '../../lib/site-data';
 export default function Hero() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  // Only the background video parallaxes — content stays fixed to avoid overlap.
-  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  // Subtle Ken-Burns + parallax on the background image
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.12]);
   const overlay = useTransform(scrollYProgress, [0, 1], [0.55, 0.85]);
 
   return (
@@ -18,30 +19,32 @@ export default function Hero() {
       data-testid="hero-section"
       className="relative min-h-[100svh] w-full overflow-hidden bg-ink-900"
     >
-      {/* Video */}
-      <motion.div style={{ y: videoY }} className="absolute inset-0 -top-8 -bottom-8 will-change-transform">
-        <video
+      {/* Background image (positioned so the lion sits on the right; text lives on the left) */}
+      <motion.div style={{ y: imgY, scale: imgScale }} className="absolute inset-0 -top-8 -bottom-8 will-change-transform">
+        <img
+          src={HERO.heroImage}
+          alt={HERO.heroImageAlt}
           className="h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={HERO.fallbackImage}
-          data-testid="hero-video"
-        >
-          <source src={HERO.videoUrl} type="video/mp4" />
-        </video>
+          style={{ objectPosition: '75% center' }}
+          data-testid="hero-image"
+          loading="eager"
+        />
       </motion.div>
 
-      {/* Overlays */}
+      {/* Overlays — layered so the text side (left) stays deep-dark while the lion side (right) keeps its drama */}
       <motion.div className="absolute inset-0 bg-black" style={{ opacity: overlay }} />
+      {/* Dedicated left-side scrim to keep the headline crisp on the left half */}
+      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-black via-black/70 to-black/10" />
+      {/* Vertical vignette top+bottom */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black" />
-      <div className="absolute inset-0 grid-lines opacity-40" />
+      {/* Mobile: even darker overall so text stays readable when image fills the frame */}
+      <div className="absolute inset-0 md:hidden bg-black/50" />
+
+      <div className="absolute inset-0 grid-lines opacity-35" />
       <div className="absolute inset-0 noise" />
 
-      {/* Signal blue accent light */}
-      <div className="pointer-events-none absolute -left-24 top-1/2 h-[520px] w-[520px] rounded-full bg-signal-500/25 blur-[120px]" />
+      {/* Signal blue accent light (left side, behind text) */}
+      <div className="pointer-events-none absolute -left-28 top-1/2 h-[520px] w-[520px] rounded-full bg-signal-500/25 blur-[120px]" />
 
       {/* Frame corners */}
       <div className="pointer-events-none absolute top-24 left-4 md:left-12 h-6 w-6 border-t border-l border-white/30 z-10" />
@@ -49,7 +52,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute bottom-16 left-4 md:left-12 h-6 w-6 border-b border-l border-white/30 z-10" />
       <div className="pointer-events-none absolute bottom-16 right-4 md:right-12 h-6 w-6 border-b border-r border-white/30 z-10" />
 
-      {/* Content — CSS grid with explicit rows so nothing overlaps */}
+      {/* Content — explicit grid rows to guarantee no overlap */}
       <div
         className="relative z-10 min-h-[100svh] container-editorial grid gap-y-6 md:gap-y-10"
         style={{
@@ -58,33 +61,33 @@ export default function Hero() {
           paddingBottom: 'clamp(88px, 12vh, 120px)',
         }}
       >
-        {/* Row 1: eyebrow */}
+        {/* Eyebrow */}
         <div>
           <MaskReveal immediate delay={0.3}>
             <span className="eyebrow">{HERO.eyebrow}</span>
           </MaskReveal>
         </div>
 
-        {/* Row 2: headline (auto-sized so it never crowds copy) */}
+        {/* Headline (kept on the left; image drama lives on the right) */}
         <div className="flex items-center">
-          <div className="max-w-5xl">
+          <div className="max-w-[62%] lg:max-w-[58%]">
             <h1
               data-testid="hero-headline"
               className="display-heading text-white leading-[0.98]"
-              style={{ fontSize: 'clamp(38px, 6.8vw, 92px)', letterSpacing: '-0.045em' }}
+              style={{ fontSize: 'clamp(38px, 6.4vw, 88px)', letterSpacing: '-0.045em' }}
             >
               <MaskLines lines={HERO.headline} immediate baseDelay={0.5} />
             </h1>
           </div>
         </div>
 
-        {/* Row 3: subheadline + CTAs — always readable */}
+        {/* Subheadline + CTAs */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-end">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.4, duration: 0.8 }}
-            className="md:col-span-6 lg:col-span-5 text-white/80 text-[15px] md:text-lg leading-relaxed max-w-xl"
+            className="md:col-span-6 lg:col-span-5 text-white/85 text-[15px] md:text-lg leading-relaxed max-w-xl"
             data-testid="hero-subheadline"
           >
             {HERO.subheadline}
@@ -108,12 +111,12 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Ticker strip — kept out of content flow via padding above */}
+      {/* Ticker strip */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8, duration: 1 }}
-        className="absolute bottom-0 inset-x-0 border-t border-white/10 bg-black/50 backdrop-blur-md z-10"
+        className="absolute bottom-0 inset-x-0 border-t border-white/10 bg-black/55 backdrop-blur-md z-10"
       >
         <div className="container-editorial h-10 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-white/60">
           <span className="hidden md:inline">Bengaluru · Delhi · Singapore · London</span>
