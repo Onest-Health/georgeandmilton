@@ -1,7 +1,7 @@
 import Marquee from 'react-fast-marquee';
 import * as Icons from 'lucide-react';
 import { FadeUp } from './MaskReveal';
-import { INDUSTRIES, INDUSTRIES_CLOSING } from '../../lib/site-data';
+import { INDUSTRIES } from '../../lib/site-data';
 
 function IndustryPill({ name, icon, i }) {
   const Icon = Icons[icon] || Icons.Circle;
@@ -73,25 +73,6 @@ export default function Industries() {
         </Marquee>
         <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-ink-800 to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-ink-800 to-transparent" />
-      </div>
-
-      <div className="container-editorial mt-10 md:mt-14 max-w-4xl">
-        <FadeUp>
-          <p className="display-heading text-white text-3xl md:text-4xl lg:text-5xl leading-tight">
-            {INDUSTRIES_CLOSING.a}
-          </p>
-        </FadeUp>
-        <FadeUp delay={0.1}>
-          <p className="mt-4 text-white/60 text-lg md:text-xl">
-            {INDUSTRIES_CLOSING.b}
-          </p>
-        </FadeUp>
-        <FadeUp delay={0.2}>
-          <a href="#contact-form" data-testid="industries-cta" className="btn-pill btn-blue mt-8">
-            Let’s get in touch
-            <Icons.ArrowUpRight className="h-4 w-4" />
-          </a>
-        </FadeUp>
       </div>
     </section>
   );
