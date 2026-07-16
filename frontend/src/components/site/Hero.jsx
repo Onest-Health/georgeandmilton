@@ -25,7 +25,7 @@ export default function Hero() {
           src={HERO.heroImage}
           alt={HERO.heroImageAlt}
           className="h-full w-full object-cover"
-          style={{ objectPosition: '75% center' }}
+          style={{ objectPosition: '78% center' }}
           data-testid="hero-image"
           loading="eager"
         />
