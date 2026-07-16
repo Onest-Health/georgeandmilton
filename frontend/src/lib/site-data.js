@@ -15,7 +15,7 @@ export const HERO = {
   ],
   subheadline:
     'We are a global People and Culture excellence advisory firm helping organisations achieve world-class business success by building high-performing teams, strengthening culture and unlocking sustainable growth.',
-  primaryCta: { label: 'Contact Us', href: '#contact' },
+  primaryCta: { label: 'Contact Us', href: '#contact-form' },
   secondaryCta: { label: 'Explore Services', href: '#services' },
   videoUrl:
     'https://assets.mixkit.co/videos/preview/mixkit-modern-office-space-with-a-group-of-people-working-41598-large.mp4',

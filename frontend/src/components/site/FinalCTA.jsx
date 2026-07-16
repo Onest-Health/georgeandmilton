@@ -140,6 +140,7 @@ export default function FinalCTA() {
             <FadeUp delay={0.1}>
               <form
                 onSubmit={onSubmit}
+                id="contact-form"
                 data-testid="contact-form"
                 className="relative border border-white/10 bg-black/40 backdrop-blur-md p-6 md:p-10"
               >
