@@ -16,9 +16,9 @@ function getInitials(name) {
 
 export default function Team() {
   return (
-    <section id="team" data-testid="team-section" className="relative bg-ink-800 py-28 md:py-40">
+    <section id="team" data-testid="team-section" className="relative bg-ink-800 py-16 md:py-24">
       <div className="container-editorial">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-24">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
           <div>
             <FadeUp>
               <span className="eyebrow">02 — Our Core Team</span>

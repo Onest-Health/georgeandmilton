@@ -5,7 +5,7 @@ export default function EditorialMarquee() {
   return (
     <section
       data-testid="marquee-section"
-      className="relative bg-ink-900 py-16 md:py-24 border-y border-white/10 overflow-hidden"
+      className="relative bg-ink-900 py-10 md:py-14 border-y border-white/10 overflow-hidden"
     >
       <Marquee gradient={false} speed={30} pauseOnHover className="py-2">
         {MARQUEE_WORDS.map((w, i) => (

@@ -5,9 +5,9 @@ import { SERVICES, SERVICES_CLOSING } from '../../lib/site-data';
 
 export default function Services() {
   return (
-    <section id="services" data-testid="services-section" className="relative bg-ink-900 py-28 md:py-40">
+    <section id="services" data-testid="services-section" className="relative bg-ink-900 py-16 md:py-24">
       <div className="container-editorial">
-        <div className="mb-16 md:mb-24 max-w-4xl">
+        <div className="mb-10 md:mb-14 max-w-4xl">
           <FadeUp>
             <span className="eyebrow">03 — Our Services</span>
           </FadeUp>
@@ -65,7 +65,7 @@ export default function Services() {
         </div>
 
         <FadeUp delay={0.2}>
-          <p className="mt-16 md:mt-24 max-w-4xl text-white/70 text-xl md:text-2xl leading-relaxed">
+          <p className="mt-10 md:mt-14 max-w-4xl text-white/70 text-xl md:text-2xl leading-relaxed">
             <span className="text-signal-500 mr-2">—</span>
             {SERVICES_CLOSING}
           </p>

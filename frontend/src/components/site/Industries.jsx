@@ -5,9 +5,9 @@ import { INDUSTRIES, INDUSTRIES_CLOSING } from '../../lib/site-data';
 
 export default function Industries() {
   return (
-    <section id="industries" data-testid="industries-section" className="relative bg-ink-800 py-28 md:py-40">
+    <section id="industries" data-testid="industries-section" className="relative bg-ink-800 py-16 md:py-24">
       <div className="container-editorial">
-        <div className="mb-14 md:mb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div className="mb-10 md:mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <FadeUp>
               <span className="eyebrow">04 — Industries We Serve</span>
@@ -56,7 +56,7 @@ export default function Industries() {
           })}
         </div>
 
-        <div className="mt-14 md:mt-20 max-w-4xl">
+        <div className="mt-10 md:mt-14 max-w-4xl">
           <FadeUp>
             <p className="display-heading text-white text-3xl md:text-4xl lg:text-5xl leading-tight">
               {INDUSTRIES_CLOSING.a}

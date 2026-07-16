@@ -8,7 +8,7 @@ export default function Testimonial() {
     <section
       id="testimonial"
       data-testid="testimonial-section"
-      className="relative bg-ink-900 py-32 md:py-48 overflow-hidden"
+      className="relative bg-ink-900 py-20 md:py-28 overflow-hidden"
     >
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-signal-500/10 blur-[140px]" />
 
@@ -17,7 +17,7 @@ export default function Testimonial() {
           <span className="eyebrow">05 — In their words</span>
         </FadeUp>
 
-        <div className="relative mt-14 md:mt-20 max-w-5xl">
+        <div className="relative mt-10 md:mt-14 max-w-5xl">
           <motion.span
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 0.12, scale: 1 }}
@@ -40,7 +40,7 @@ export default function Testimonial() {
           </FadeUp>
 
           <FadeUp delay={0.3}>
-            <div className="mt-14 md:mt-20 flex flex-col md:flex-row md:items-center md:justify-between gap-6 pt-8 border-t border-white/10">
+            <div className="mt-10 md:mt-14 flex flex-col md:flex-row md:items-center md:justify-between gap-6 pt-8 border-t border-white/10">
               <div className="flex items-center gap-5">
                 <span className="flex items-center justify-center h-12 w-12 rounded-full border border-white/15">
                   <Quote className="h-4 w-4 text-signal-500" />

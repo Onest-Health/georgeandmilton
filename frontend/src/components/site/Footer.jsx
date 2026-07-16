@@ -5,7 +5,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer data-testid="site-footer" className="relative bg-ink-900 border-t border-white/10">
-      <div className="container-editorial py-20 md:py-24">
+      <div className="container-editorial py-14 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
             <a href="#top" className="inline-flex items-center gap-3">

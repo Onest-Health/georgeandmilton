@@ -4,7 +4,7 @@ import { ABOUT_CHAPTERS } from '../../lib/site-data';
 
 export default function About() {
   return (
-    <section id="about" data-testid="about-section" className="relative bg-ink-900 py-28 md:py-40">
+    <section id="about" data-testid="about-section" className="relative bg-ink-900 py-16 md:py-24">
       <div className="container-editorial">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left column – sticky intro */}

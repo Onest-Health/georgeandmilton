@@ -44,7 +44,7 @@ export default function FinalCTA() {
       ref={ref}
       id="contact"
       data-testid="final-cta-section"
-      className="relative bg-ink-900 py-32 md:py-48 overflow-hidden"
+      className="relative bg-ink-900 py-20 md:py-28 overflow-hidden"
     >
       {/* Animated blue gradient wash */}
       <motion.div
@@ -78,7 +78,7 @@ export default function FinalCTA() {
           </FadeUp>
         </div>
 
-        <div className="mt-20 md:mt-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="mt-14 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left – contact details */}
           <div className="lg:col-span-5">
             <FadeUp>
