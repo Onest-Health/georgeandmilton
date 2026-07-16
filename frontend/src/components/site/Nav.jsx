@@ -29,13 +29,20 @@ export default function Nav() {
           <span
             aria-hidden
             className="relative h-10 w-10 rounded-[4px] bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.15)] overflow-hidden shrink-0"
-            style={{
-              backgroundImage: `url(${BRAND.logoUrl})`,
-              backgroundSize: '150% auto',
-              backgroundPosition: '50% 28%',
-              backgroundRepeat: 'no-repeat',
-            }}
-          />
+          >
+            <img
+              src={BRAND.logoUrl}
+              alt=""
+              className="absolute pointer-events-none select-none"
+              style={{
+                width: '92px',
+                height: '92px',
+                left: '-26px',
+                top: '-16px',
+                maxWidth: 'none',
+              }}
+            />
+          </span>
           <span className="display-heading text-[15px] tracking-tight text-white/95 leading-tight">
             George<span className="text-white/40 mx-1.5">&amp;</span>Milton
           </span>
