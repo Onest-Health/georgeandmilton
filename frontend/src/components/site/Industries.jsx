@@ -40,15 +40,10 @@ export default function Industries() {
             </FadeUp>
             <FadeUp delay={0.1}>
               <h2 className="display-heading mt-6 text-white text-4xl sm:text-5xl lg:text-6xl max-w-3xl">
-                Sector-fluent. Category-agnostic.
+                Industries We Specialise in.
               </h2>
             </FadeUp>
           </div>
-          <FadeUp delay={0.2}>
-            <p className="text-white/55 text-sm max-w-xs font-mono uppercase tracking-[0.2em]">
-              11 practice areas — one operating standard.
-            </p>
-          </FadeUp>
         </div>
       </div>
 
