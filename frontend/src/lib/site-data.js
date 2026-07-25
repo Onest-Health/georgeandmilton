@@ -13,7 +13,7 @@ export const NAV_LINKS = [
 ];
 
 export const HERO = {
-  eyebrow: 'GLOBAL ADVISORY · EST. HR · PEOPLE · CULTURE',
+  eyebrow: 'GLOBAL ADVISORY · HR · PEOPLE · CULTURE',
   headline: [
     'World-Class Organizations',
     'Are Built by Exceptional People',

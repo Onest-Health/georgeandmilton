@@ -56,10 +56,7 @@ export default function Nav() {
               data-testid={`nav-link-${l.id}`}
               className="group relative text-[13px] tracking-wide text-white/70 hover:text-white transition-colors duration-300"
             >
-              <span className="inline-flex items-center gap-1">
-                <span className="text-signal-500/80 font-mono text-[10px]">0{NAV_LINKS.indexOf(l) + 1}</span>
-                {l.label}
-              </span>
+              <span>{l.label}</span>
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-signal-500 transition-[width] duration-500 group-hover:w-full" />
             </a>
           ))}
@@ -95,7 +92,7 @@ export default function Nav() {
             className="md:hidden overflow-hidden bg-ink-900/95 backdrop-blur-xl border-t border-white/10"
           >
             <div className="container-editorial py-6 flex flex-col gap-4">
-              {NAV_LINKS.map((l, i) => (
+              {NAV_LINKS.map((l) => (
                 <a
                   key={l.id}
                   href={l.href}
@@ -103,10 +100,7 @@ export default function Nav() {
                   className="flex items-center justify-between py-2 border-b border-white/5"
                   data-testid={`nav-mobile-link-${l.id}`}
                 >
-                  <span className="flex items-center gap-3">
-                    <span className="text-signal-500 font-mono text-[10px]">0{i + 1}</span>
-                    <span className="display-heading text-2xl">{l.label}</span>
-                  </span>
+                  <span className="display-heading text-2xl">{l.label}</span>
                   <ArrowUpRight className="h-4 w-4 text-white/40" />
                 </a>
               ))}
