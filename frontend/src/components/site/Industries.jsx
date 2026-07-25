@@ -15,7 +15,7 @@ function IndustryPill({ name, icon, i }) {
       </span>
       <div>
         <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/40 leading-none">
-          {(i + 1).toString().padStart(2, '0')} · Industry
+          Industry
         </p>
         <p className="display-heading text-white text-lg md:text-xl mt-1.5 leading-none">
           {name}
