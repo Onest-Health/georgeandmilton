@@ -83,7 +83,7 @@ export const TEAM = [
     linkedin: 'https://www.linkedin.com/in/anjanibkuumar/',
   },
   {
-    name: 'Saikrishna Srikar Buragadda',
+    name: 'Saikrishna Srikar B.',
     role: 'Strategy & Business Transformation Consultant',
     tag: 'Consultant',
     photo: 'https://customer-assets-4nw71qhi.emergentagent.net/job_hr-excellence-global/artifacts/bzo5rdrc_Srikar.jpg',
