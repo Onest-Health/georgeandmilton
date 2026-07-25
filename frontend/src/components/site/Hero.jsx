@@ -7,10 +7,8 @@ import { HERO } from '../../lib/site-data';
 export default function Hero() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  // Subtle Ken-Burns + parallax on the background image
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.12]);
-  const overlay = useTransform(scrollYProgress, [0, 1], [0.15, 0.5]);
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
 
   return (
     <section
@@ -19,110 +17,109 @@ export default function Hero() {
       data-testid="hero-section"
       className="relative min-h-[100svh] w-full overflow-hidden bg-ink-900"
     >
-      {/* Background image (drama concentrated on the right; text lives on the darker left) */}
-      <motion.div style={{ y: imgY, scale: imgScale }} className="absolute inset-0 -top-8 -bottom-8 will-change-transform">
-        <img
-          src={HERO.heroImage}
-          alt={HERO.heroImageAlt}
-          className="h-full w-full object-cover"
-          style={{
-            objectPosition: 'right center',
-            filter: 'saturate(0.55) contrast(1.08) brightness(0.85) hue-rotate(-8deg)',
-          }}
-          data-testid="hero-image"
-          loading="eager"
-        />
-        {/* Cool duotone wash so the warm-orange image feels cohesive with our cold editorial palette */}
-        <div className="absolute inset-0 bg-[#0A1428] mix-blend-color opacity-55" />
-      </motion.div>
-
-      {/* Overlays — heavy on the left where the headline sits, lighter on the right where the image drama lives */}
-      <motion.div className="absolute inset-0 bg-black" style={{ opacity: overlay }} />
-      {/* Left-half scrim: pure black under the headline (masks the image's own baked-in text labels), fading to reveal the pot on the right */}
-      <div
-        className="absolute inset-0 hidden md:block"
-        style={{
-          background:
-            'linear-gradient(to right, #000 0%, #000 42%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.15) 78%, transparent 92%)',
-        }}
-      />
-      {/* Vertical vignette */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80" />
-      {/* Mobile: darken overall so text stays readable */}
-      <div className="absolute inset-0 md:hidden bg-black/65" />
-
+      {/* Ambient background elements */}
       <div className="absolute inset-0 grid-lines opacity-20" />
-      <div className="absolute inset-0 noise opacity-70" />
-
-      {/* Signal blue accent light (left side, behind text) */}
-      <div className="pointer-events-none absolute -left-28 top-1/2 h-[520px] w-[520px] rounded-full bg-signal-500/25 blur-[120px]" />
+      <div className="absolute inset-0 noise opacity-60" />
+      {/* Signal blue accent light — behind the image panel */}
+      <div className="pointer-events-none absolute right-[-8%] top-1/2 -translate-y-1/2 h-[720px] w-[720px] rounded-full bg-signal-500/15 blur-[160px]" />
+      {/* Secondary warm accent from image glow */}
+      <div className="pointer-events-none absolute right-[10%] bottom-[20%] h-[380px] w-[380px] rounded-full bg-amber-500/8 blur-[140px]" />
 
       {/* Frame corners */}
       <div className="pointer-events-none absolute top-24 left-4 md:left-12 h-6 w-6 border-t border-l border-white/30 z-10" />
       <div className="pointer-events-none absolute top-24 right-4 md:right-12 h-6 w-6 border-t border-r border-white/30 z-10" />
-      <div className="pointer-events-none absolute bottom-16 left-4 md:left-12 h-6 w-6 border-b border-l border-white/30 z-10" />
-      <div className="pointer-events-none absolute bottom-16 right-4 md:right-12 h-6 w-6 border-b border-r border-white/30 z-10" />
+      <div className="pointer-events-none absolute bottom-10 left-4 md:left-12 h-6 w-6 border-b border-l border-white/30 z-10" />
+      <div className="pointer-events-none absolute bottom-10 right-4 md:right-12 h-6 w-6 border-b border-r border-white/30 z-10" />
 
-      {/* Content — explicit grid rows to guarantee no overlap */}
+      {/* Content grid */}
       <div
-        className="relative z-10 min-h-[100svh] container-editorial grid gap-y-6 md:gap-y-10"
+        className="relative z-10 min-h-[100svh] container-editorial grid gap-y-10 lg:gap-x-14"
         style={{
-          gridTemplateRows: 'auto 1fr auto auto',
+          gridTemplateColumns: 'minmax(0, 1fr)',
           paddingTop: 'clamp(96px, 14vh, 140px)',
-          paddingBottom: 'clamp(88px, 12vh, 120px)',
+          paddingBottom: 'clamp(72px, 10vh, 108px)',
         }}
       >
-        {/* Eyebrow */}
-        <div>
-          <MaskReveal immediate delay={0.3}>
-            <span className="eyebrow">{HERO.eyebrow}</span>
-          </MaskReveal>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center h-full">
+          {/* Left column — headline + copy + CTAs */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            <MaskReveal immediate delay={0.3}>
+              <span className="eyebrow">{HERO.eyebrow}</span>
+            </MaskReveal>
 
-        {/* Headline (kept on the left; image drama lives on the right) */}
-        <div className="flex items-center">
-          <div className="max-w-[62%] lg:max-w-[58%]">
             <h1
               data-testid="hero-headline"
-              className="display-heading text-white leading-[0.98]"
-              style={{ fontSize: 'clamp(38px, 6.4vw, 88px)', letterSpacing: '-0.045em' }}
+              className="display-heading text-white leading-[0.98] mt-6 md:mt-8"
+              style={{ fontSize: 'clamp(36px, 5.4vw, 78px)', letterSpacing: '-0.045em' }}
             >
               <MaskLines lines={HERO.headline} immediate baseDelay={0.5} />
             </h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.4, duration: 0.8 }}
+              className="mt-8 text-white/80 text-[15px] md:text-lg leading-relaxed max-w-2xl"
+              data-testid="hero-subheadline"
+            >
+              {HERO.subheadline}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.6, duration: 0.8 }}
+              className="mt-8 flex flex-wrap gap-3"
+            >
+              <a href={HERO.primaryCta.href} data-testid="hero-cta-primary" className="btn-pill btn-solid">
+                {HERO.primaryCta.label}
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a href={HERO.secondaryCta.href} data-testid="hero-cta-secondary" className="btn-pill btn-outline">
+                {HERO.secondaryCta.label}
+                <ArrowDown className="h-4 w-4" />
+              </a>
+            </motion.div>
           </div>
-        </div>
 
-        {/* Subheadline + CTAs */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-end">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.4, duration: 0.8 }}
-            className="md:col-span-6 lg:col-span-5 text-white/85 text-[15px] md:text-lg leading-relaxed max-w-xl"
-            data-testid="hero-subheadline"
-          >
-            {HERO.subheadline}
-          </motion.p>
-
+          {/* Right column — framed image panel */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.6, duration: 0.8 }}
-            className="md:col-span-6 lg:col-span-7 flex flex-wrap gap-3 md:justify-end"
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: 0.6, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 relative"
           >
-            <a href={HERO.primaryCta.href} data-testid="hero-cta-primary" className="btn-pill btn-solid">
-              {HERO.primaryCta.label}
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a href={HERO.secondaryCta.href} data-testid="hero-cta-secondary" className="btn-pill btn-outline">
-              {HERO.secondaryCta.label}
-              <ArrowDown className="h-4 w-4" />
-            </a>
+            <div className="relative aspect-[2/1] w-full max-w-[660px] mx-auto lg:ml-auto lg:mr-0">
+              {/* Corner accents */}
+              <span className="pointer-events-none absolute -top-2 -left-2 h-5 w-5 border-t-2 border-l-2 border-signal-500 z-20" />
+              <span className="pointer-events-none absolute -top-2 -right-2 h-5 w-5 border-t-2 border-r-2 border-signal-500 z-20" />
+              <span className="pointer-events-none absolute -bottom-2 -left-2 h-5 w-5 border-b-2 border-l-2 border-signal-500 z-20" />
+              <span className="pointer-events-none absolute -bottom-2 -right-2 h-5 w-5 border-b-2 border-r-2 border-signal-500 z-20" />
+
+              {/* Image frame */}
+              <div className="relative h-full w-full overflow-hidden border border-white/10 bg-ink-800 shadow-[0_40px_120px_-20px_rgba(77,139,255,0.25),0_20px_60px_-15px_rgba(0,0,0,0.6)]">
+                <motion.img
+                  src={HERO.heroImage}
+                  alt={HERO.heroImageAlt}
+                  loading="eager"
+                  data-testid="hero-image"
+                  style={{ y: imgY, scale: imgScale }}
+                  className="absolute inset-0 h-full w-full object-contain"
+                />
+              </div>
+
+              {/* Caption strip */}
+              <div className="absolute -bottom-8 left-0 right-0 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.28em] text-white/50">
+                <span className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-signal-500 animate-pulse" />
+                  A melting pot of global talent
+                </span>
+                <span>Vol. 01</span>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
-
-      {/* Ticker strip removed */}
     </section>
   );
 }
