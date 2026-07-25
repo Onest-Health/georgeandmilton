@@ -111,22 +111,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Ticker strip */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 1 }}
-        className="absolute bottom-0 inset-x-0 border-t border-white/10 bg-black/55 backdrop-blur-md z-10"
-      >
-        <div className="container-editorial h-10 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.2em] text-white/60">
-          <span className="hidden md:inline">Bengaluru · Delhi · Singapore · London</span>
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal-500 animate-pulse" />
-            Now advising 40+ organizations across 4 continents
-          </span>
-          <span className="hidden md:inline">Scroll ↓</span>
-        </div>
-      </motion.div>
+      {/* Ticker strip removed */}
     </section>
   );
 }
