@@ -48,37 +48,55 @@ export default function Team() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
-              className="group relative text-left bg-ink-900 p-8 md:p-10 aspect-[4/5] flex flex-col justify-between overflow-hidden transition-colors duration-500 hover:bg-ink-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-500"
+              className="group relative text-left bg-ink-900 aspect-[4/5] flex flex-col justify-between overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-500"
             >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 flex items-center justify-center display-heading text-white/5 group-hover:text-signal-500/30 transition-colors duration-700"
-                style={{ fontSize: 'clamp(180px, 26vw, 320px)', letterSpacing: '-0.06em', lineHeight: 0.85 }}
-              >
-                {getInitials(m.name)}
-              </span>
+              {/* Portrait or monogram */}
+              {m.photo ? (
+                <>
+                  <img
+                    src={m.photo}
+                    alt={m.name}
+                    loading="lazy"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover grayscale contrast-[1.05] brightness-90 group-hover:grayscale-0 group-hover:brightness-100 group-hover:scale-[1.04] transition-[filter,transform] duration-[900ms] ease-out"
+                    style={{ objectPosition: 'center 20%' }}
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10 group-hover:from-black/95 group-hover:via-black/25 group-hover:to-black/0 transition-colors duration-700" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent" />
+                </>
+              ) : (
+                <>
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center display-heading text-white/5 group-hover:text-signal-500/30 transition-colors duration-700"
+                    style={{ fontSize: 'clamp(180px, 26vw, 320px)', letterSpacing: '-0.06em', lineHeight: 0.85 }}
+                  >
+                    {getInitials(m.name)}
+                  </span>
+                </>
+              )}
 
-              <span className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/25 group-hover:border-signal-500 transition-colors duration-500" />
-              <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/25 group-hover:border-signal-500 transition-colors duration-500" />
-              <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/25 group-hover:border-signal-500 transition-colors duration-500" />
-              <span className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/25 group-hover:border-signal-500 transition-colors duration-500" />
+              {/* Corner marks */}
+              <span className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/40 group-hover:border-signal-500 transition-colors duration-500" />
+              <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/40 group-hover:border-signal-500 transition-colors duration-500" />
+              <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/40 group-hover:border-signal-500 transition-colors duration-500" />
+              <span className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/40 group-hover:border-signal-500 transition-colors duration-500" />
 
-              <div className="relative flex items-start justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">
+              <div className="relative p-8 md:p-10 flex items-start justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/70">
                   0{i + 1} / 0{TEAM.length}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-signal-500">
+                <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-signal-500 bg-black/40 backdrop-blur-sm px-2 py-1">
                   {m.tag}
                 </span>
               </div>
 
-              <div className="relative">
-                <h3 className="display-heading text-2xl md:text-[26px] text-white leading-tight">
+              <div className="relative p-8 md:p-10">
+                <h3 className="display-heading text-2xl md:text-[26px] text-white leading-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
                   {m.name}
                 </h3>
                 <div className="mt-3 flex items-start justify-between gap-4">
-                  <p className="text-white/60 text-sm leading-snug">{m.role}</p>
-                  <span className="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.2em] text-white/50 group-hover:text-signal-500 transition-colors duration-500">
+                  <p className="text-white/80 text-sm leading-snug">{m.role}</p>
+                  <span className="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.2em] text-white/75 group-hover:text-signal-500 transition-colors duration-500">
                     View
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
@@ -121,26 +139,36 @@ export default function Team() {
               </button>
 
               <div className="grid grid-cols-1 md:grid-cols-12">
-                {/* Left: monogram plate */}
-                <div className="md:col-span-4 relative bg-ink-800 border-b md:border-b-0 md:border-r border-white/10 min-h-[220px] md:min-h-[420px] flex items-center justify-center overflow-hidden">
-                  <span
-                    aria-hidden
-                    className="display-heading text-signal-500/25"
-                    style={{ fontSize: 'clamp(140px, 22vw, 220px)', letterSpacing: '-0.06em', lineHeight: 0.85 }}
-                  >
-                    {getInitials(member.name)}
-                  </span>
-                  <span className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/30" />
-                  <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/30" />
-                  <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/30" />
-                  <span className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/30" />
-                  <span className="absolute top-4 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.28em] text-signal-500">
+                {/* Left: portrait or monogram */}
+                <div className="md:col-span-5 relative bg-ink-800 border-b md:border-b-0 md:border-r border-white/10 min-h-[280px] md:min-h-[520px] flex items-center justify-center overflow-hidden">
+                  {member.photo ? (
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      className="absolute inset-0 h-full w-full object-cover"
+                      style={{ objectPosition: 'center 20%' }}
+                    />
+                  ) : (
+                    <span
+                      aria-hidden
+                      className="display-heading text-signal-500/25"
+                      style={{ fontSize: 'clamp(140px, 22vw, 220px)', letterSpacing: '-0.06em', lineHeight: 0.85 }}
+                    >
+                      {getInitials(member.name)}
+                    </span>
+                  )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <span className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-white/40" />
+                  <span className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-white/40" />
+                  <span className="pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l border-white/40" />
+                  <span className="pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r border-white/40" />
+                  <span className="absolute top-4 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.28em] text-signal-500 bg-black/40 backdrop-blur-sm px-2 py-1">
                     {member.tag}
                   </span>
                 </div>
 
                 {/* Right: details */}
-                <div className="md:col-span-8 p-6 md:p-10 lg:p-12">
+                <div className="md:col-span-7 p-6 md:p-10 lg:p-12">
                   <span className="eyebrow">Core Team · Profile</span>
                   <h3 className="display-heading mt-4 text-white text-3xl md:text-4xl leading-tight" data-testid="team-profile-name">
                     {member.name}
