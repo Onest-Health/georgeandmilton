@@ -12,8 +12,8 @@ export default function Services() {
           </FadeUp>
           <FadeUp delay={0.1}>
             <h2 className="display-heading mt-6 text-white text-4xl sm:text-5xl lg:text-6xl">
-              Two practices.<br />
-              <span className="text-white/40">A single, integrated point of view.</span>
+              Different Ways. One Goal.<br />
+              <span className="text-white/40">Ultimate Business Success.</span>
             </h2>
           </FadeUp>
         </div>
