@@ -24,7 +24,8 @@ export default function Team() {
             </FadeUp>
             <FadeUp delay={0.1}>
               <h2 className="display-heading mt-6 text-white text-4xl sm:text-5xl lg:text-6xl max-w-3xl">
-                Six advisors. One shared conviction.
+                Relentless Minds.<br />
+                <span className="text-white/40">World-Class Success.</span>
               </h2>
             </FadeUp>
           </div>
