@@ -70,6 +70,12 @@ export default function Services() {
             {SERVICES_CLOSING}
           </p>
         </FadeUp>
+        <FadeUp delay={0.3}>
+          <p className="mt-6 max-w-4xl text-white/70 text-xl md:text-2xl leading-relaxed">
+            <span className="text-signal-500 mr-2">—</span>
+            Onboard us as your Fractional CHRO or Virtual HR Department from Day One in your startup to build and scale a world-class culture.
+          </p>
+        </FadeUp>
       </div>
     </section>
   );
