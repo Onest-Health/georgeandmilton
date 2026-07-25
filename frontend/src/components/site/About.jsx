@@ -15,8 +15,8 @@ export default function About() {
               </FadeUp>
               <FadeUp delay={0.1}>
                 <h2 className="display-heading mt-6 text-white text-4xl sm:text-5xl lg:text-6xl">
-                  A quiet firm for<br />
-                  <span className="text-white/40">loud ambitions.</span>
+                  Our Beliefs.<br />
+                  <span className="text-white/40">Our Foundations.</span>
                 </h2>
               </FadeUp>
               <FadeUp delay={0.2}>
