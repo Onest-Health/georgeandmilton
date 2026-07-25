@@ -40,9 +40,9 @@ export default function Hero() {
           paddingBottom: 'clamp(72px, 10vh, 108px)',
         }}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center h-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center h-full">
           {/* Left column — headline + copy + CTAs */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
+          <div className="lg:col-span-6 flex flex-col justify-center">
             <MaskReveal immediate delay={0.3}>
               <span className="eyebrow">{HERO.eyebrow}</span>
             </MaskReveal>
@@ -50,7 +50,7 @@ export default function Hero() {
             <h1
               data-testid="hero-headline"
               className="display-heading text-white leading-[0.98] mt-6 md:mt-8"
-              style={{ fontSize: 'clamp(36px, 5.4vw, 78px)', letterSpacing: '-0.045em' }}
+              style={{ fontSize: 'clamp(34px, 4.8vw, 68px)', letterSpacing: '-0.045em' }}
             >
               <MaskLines lines={HERO.headline} immediate baseDelay={0.5} />
             </h1>
@@ -59,7 +59,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.4, duration: 0.8 }}
-              className="mt-8 text-white/80 text-[15px] md:text-lg leading-relaxed max-w-2xl"
+              className="mt-7 text-white/80 text-[15px] md:text-lg leading-relaxed max-w-xl"
               data-testid="hero-subheadline"
             >
               {HERO.subheadline}
@@ -69,7 +69,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.6, duration: 0.8 }}
-              className="mt-8 flex flex-wrap gap-3"
+              className="mt-7 flex flex-wrap gap-3"
             >
               <a href={HERO.primaryCta.href} data-testid="hero-cta-primary" className="btn-pill btn-solid">
                 {HERO.primaryCta.label}
@@ -87,9 +87,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: 40, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ delay: 0.6, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 relative"
+            className="lg:col-span-6 relative"
           >
-            <div className="relative aspect-[2/1] w-full max-w-[660px] mx-auto lg:ml-auto lg:mr-0">
+            <div className="relative aspect-[4/3] w-full max-w-[880px] mx-auto lg:ml-auto lg:mr-0">
               {/* Corner accents */}
               <span className="pointer-events-none absolute -top-2 -left-2 h-5 w-5 border-t-2 border-l-2 border-signal-500 z-20" />
               <span className="pointer-events-none absolute -top-2 -right-2 h-5 w-5 border-t-2 border-r-2 border-signal-500 z-20" />
@@ -104,7 +104,7 @@ export default function Hero() {
                   loading="eager"
                   data-testid="hero-image"
                   style={{ y: imgY, scale: imgScale }}
-                  className="absolute inset-0 h-full w-full object-contain"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                 />
               </div>
 

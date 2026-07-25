@@ -26,9 +26,9 @@ export const HERO = {
   videoUrl:
     'https://assets.mixkit.co/videos/preview/mixkit-modern-office-space-with-a-group-of-people-working-41598-large.mp4',
   fallbackImage:
-    'https://customer-assets-4nw71qhi.emergentagent.net/job_hr-excellence-global/artifacts/ik8ep0nv_ChatGPT%20Image%20Jul%2025%2C%202026%20at%2012_20_06%20PM.png',
+    'https://customer-assets-4nw71qhi.emergentagent.net/job_hr-excellence-global/artifacts/6b0i0j8c_Screenshot%202026-07-25%20at%2012.31.09%E2%80%AFPM.png',
   heroImage:
-    'https://customer-assets-4nw71qhi.emergentagent.net/job_hr-excellence-global/artifacts/ik8ep0nv_ChatGPT%20Image%20Jul%2025%2C%202026%20at%2012_20_06%20PM.png',
+    'https://customer-assets-4nw71qhi.emergentagent.net/job_hr-excellence-global/artifacts/6b0i0j8c_Screenshot%202026-07-25%20at%2012.31.09%E2%80%AFPM.png',
   heroImageAlt:
     'A melting pot of global talent — diverse hands pouring ingredients into a shared vessel, symbolising cross-cultural culture and collective ambition.',
 };
