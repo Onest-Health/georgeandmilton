@@ -19,26 +19,37 @@ export default function Hero() {
       data-testid="hero-section"
       className="relative min-h-[100svh] w-full overflow-hidden bg-ink-900"
     >
-      {/* Background image (lion pushed to the right; text lives on the darker left) */}
+      {/* Background image (drama concentrated on the right; text lives on the darker left) */}
       <motion.div style={{ y: imgY, scale: imgScale }} className="absolute inset-0 -top-8 -bottom-8 will-change-transform">
         <img
           src={HERO.heroImage}
           alt={HERO.heroImageAlt}
           className="h-full w-full object-cover"
-          style={{ objectPosition: 'right center' }}
+          style={{
+            objectPosition: 'right center',
+            filter: 'saturate(0.55) contrast(1.08) brightness(0.85) hue-rotate(-8deg)',
+          }}
           data-testid="hero-image"
           loading="eager"
         />
+        {/* Cool duotone wash so the warm-orange image feels cohesive with our cold editorial palette */}
+        <div className="absolute inset-0 bg-[#0A1428] mix-blend-color opacity-55" />
       </motion.div>
 
-      {/* Overlays — the source image already has a dark left half; use very light scrims to preserve legibility without washing out the lion */}
+      {/* Overlays — heavy on the left where the headline sits, lighter on the right where the image drama lives */}
       <motion.div className="absolute inset-0 bg-black" style={{ opacity: overlay }} />
-      {/* Dedicated left-side scrim (softer) to keep the headline crisp on the left half */}
-      <div className="absolute inset-0 hidden md:block bg-gradient-to-r from-black/70 via-black/25 to-transparent" />
-      {/* Vertical vignette top+bottom (light) */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/70" />
-      {/* Mobile: darken overall so text stays readable when image fills the frame */}
-      <div className="absolute inset-0 md:hidden bg-black/45" />
+      {/* Left-half scrim: pure black under the headline (masks the image's own baked-in text labels), fading to reveal the pot on the right */}
+      <div
+        className="absolute inset-0 hidden md:block"
+        style={{
+          background:
+            'linear-gradient(to right, #000 0%, #000 42%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.15) 78%, transparent 92%)',
+        }}
+      />
+      {/* Vertical vignette */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80" />
+      {/* Mobile: darken overall so text stays readable */}
+      <div className="absolute inset-0 md:hidden bg-black/65" />
 
       <div className="absolute inset-0 grid-lines opacity-20" />
       <div className="absolute inset-0 noise opacity-70" />
