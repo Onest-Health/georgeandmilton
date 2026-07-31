@@ -40,7 +40,7 @@ export default function Industries() {
             </FadeUp>
             <FadeUp delay={0.1}>
               <h2 className="display-heading mt-6 text-white text-4xl sm:text-5xl lg:text-6xl max-w-3xl">
-                Industries We Specialise in.
+                Industries We Work With.
               </h2>
             </FadeUp>
           </div>
