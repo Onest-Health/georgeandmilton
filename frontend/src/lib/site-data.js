@@ -189,8 +189,8 @@ export const MARQUEE_WORDS = [
 ];
 
 export const CONTACT = {
-  email: 'hello@georgeandmilton.com',
-  phone: '+91 00000 00000',
+  email: 'contact@georgeandmilton.in',
+  phone: '+91 98100 24550',
   linkedin: 'https://www.linkedin.com/company/george-and-milton',
   linkedinLabel: 'linkedin.com/company/george-and-milton',
 };
